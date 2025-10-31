@@ -1,0 +1,19 @@
+FROM node:20-slim
+
+# Install LibreOffice
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libreoffice-core \
+        libreoffice-draw \
+        libreoffice-common && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/*
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+COPY . .
+
+# Just starting app in development mode without build
+CMD ["npm", "run", "dev"]

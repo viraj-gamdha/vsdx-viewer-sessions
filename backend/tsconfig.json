@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    // Target latest ECMAScript features supported by Node.js 22
+    "target": "ES2022",
+    // Use native ES module system
+    "module": "ES2022",
+    // Resolve modules like Node.js does
+    "moduleResolution": "node",
+    // Allow default imports from CommonJS modules (like Express)
+    "esModuleInterop": true,
+    // Enable strict type-checking
+    "strict": true,
+    // Source files live in src/
+    "rootDir": "./src",
+    // Compiled files go to dist/
+    "outDir": "./dist",
+    // Allow "@/..." imports from src/
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  },
+  // Include all TypeScript files in src/
+  "include": ["src/**/*.ts"],
+  "exclude": ["dist"]
+}

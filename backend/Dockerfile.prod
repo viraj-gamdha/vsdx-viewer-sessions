@@ -1,0 +1,29 @@
+# Use a minimal Node.js base image
+FROM node:20-slim
+
+# Install only the essential LibreOffice packages for headless SVG conversion
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libreoffice-core \
+        libreoffice-draw \
+        libreoffice-common && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /tmp/*
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy package files first to leverage Docker cache
+COPY package*.json ./
+
+# Copy the rest of the application code
+COPY . .
+
+# Build the TypeScript or frontend assets (adjust if not needed)
+RUN npm run build
+
+# Set environment variable (can be overridden at runtime)
+ENV NODE_ENV=production
+
+# Start the production server
+CMD ["npm", "start"]
